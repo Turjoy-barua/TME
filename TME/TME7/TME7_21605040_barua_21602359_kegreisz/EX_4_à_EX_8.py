@@ -1,49 +1,32 @@
 # Example file showing a circle moving on screen
 import pygame
-import demineur as d
-
-size = 9
+import TME.TME7.TME7_21605040_barua_21602359_kegreisz.demineur_EX_3 as d   # Ex_4_2 : import du démineur
 
 
-SCREEN_WIDTH = 920 # window width
-SCREEN_HEIGHT = 920 # window height
-MARGIN = 10 # margin around the board
+pygame.init()                     # Ex_4_3
+
+
+#----------Ex_4_4----------
+SCREEN_WIDTH = 920
+SCREEN_HEIGHT = 920 
+MARGIN = 10 
 BOARD = 900 
+
+#----------Ex_4_5----------
 LIGHT_GRAY = (224,224,224)
 BLACK = (0, 0, 0)
 WHITE = (255,255,255)
+RED = (220, 30, 30)
+GREEN = (30, 220, 30)
+
+
+#----------Ex_4_6----------
 SIZE = 9
 NB_MINES = 4
     
 
-""" 
-def drawCell(screen, value, status, x, y, tile_size):
-    rect = pygame.Rect(x, y, tile_size - 2, tile_size - 2) 
-    if status == d.Status.COVERED:
-        pygame.draw.rect(screen, LIGHT_GRAY, rect)
-    elif status == d.Status.UNCOVERED:
-        pygame.draw.rect(screen, WHITE, rect)
-        if value > 0 and value < 9:
-            font = pygame.font.SysFont(None, 36)
-            number = font.render(str(value), True, BLACK)
-            screen.blit(number, (x + 40, y + 35))
-    
-    elif status == d.Status.MARK:
-        pygame.draw.rect(screen, LIGHT_GRAY, rect)
-        font = pygame.font.SysFont(None, 36)
-        flag = font.render("F", True, (255, 0, 0))
-        screen.blit(flag, (x + 40, y + 35))
-    
-def drawGrid(screen, game_board, status_board):
-   tile_size = BOARD // len(game_board)
-   
-   for row in range(len(game_board)):
-        for column in range(len(game_board)):
-            x = MARGIN + column * tile_size
-            y = MARGIN + row * tile_size
-            drawCell(screen, game_board[row][column], status_board[row][column], x, y, tile_size)
-"""
-            
+
+# ----------Ex_6_and_Ex_7----------            
 def dessiner_plateau(screen, board, statut):
     taille = len(board)
     tile_size = BOARD // taille
@@ -76,9 +59,7 @@ def dessiner_plateau(screen, board, statut):
                     screen.blit(texte, (px + 40, py + 35))
 
                 elif valeur > 0:
-                    texte = font.render(
-                        str(valeur), True, (0, 0, 200)
-                    )
+                    texte = font.render(str(valeur), True, (0, 0, 200))
                 screen.blit(texte, (px + 40, py + 35))
 
 
@@ -107,7 +88,7 @@ def afficher_message(screen, message, couleur):
     screen.blit(fond, (x, y))
     screen.blit(texte,texte.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)))
 
-
+#--------Ex_5-------------
 def main():
     pygame.init()
 
@@ -131,6 +112,7 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
 
+#----------Ex_8------------
             elif event.type == pygame.MOUSEBUTTONDOWN and not perdu and not gagne :
                 mouse_x, mouse_y = event.pos
 

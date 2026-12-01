@@ -1,18 +1,13 @@
 """
-Exercice: TME5
+Exercice: TME5 et TME7 (EX_3)
 Nom: BARUA et KEGREISZ
 Date creation: 27/09/2026
 """
 
 #-----------------Démineur----------------
-#-----------------ex_1----------------
-#----------Le_plateau_des_mines----------
-
-
 
 import random
 
-# -----------------Question_1----------
 def init_plateau(taille: int, valeur: int)-> list:
     """Initialise un plateau de jeu de démineur avec une taille donnée et une valeur initiale pour chaque case.
 
@@ -32,7 +27,7 @@ def init_plateau(taille: int, valeur: int)-> list:
 
 # print(init_plateau(5, 1))
 
-#-----------------Question_2----------
+
 def init_mine(plateau: list, nb_mine: int)-> list:
 
     """Initialise un certain nombre de mines sur le plateau de jeu.
@@ -56,7 +51,7 @@ def init_mine(plateau: list, nb_mine: int)-> list:
     return index_mine
 
 
-#-----------------Question_3----------
+
 def liste_voisins(index: tuple, size: int)-> list:
     """Retourne la liste des coordonnées des cases voisines d'une case donnée sur le plateau de jeu.
 
@@ -78,8 +73,6 @@ def liste_voisins(index: tuple, size: int)-> list:
     return voisin
 
 
-
-#-----------------Question_4----------
 def init_compte(tab: list, coordonnee: list)-> list:
     """Initialise le compte des mines pour chaque case du plateau de jeu en fonction des coordonnées des mines.
 
@@ -98,7 +91,6 @@ def init_compte(tab: list, coordonnee: list)-> list:
 
 #print(init_compte(init_plateau(10, 0), init_mine(init_plateau(10, 0), 3)))
 
-#------------------Question_5----------
 def init_plateau_mine(taille: int , nb_mines: int)-> list:
     """Initialise un plateau de jeu de démineur avec des mines placées aléatoirement.
 
@@ -115,7 +107,7 @@ def init_plateau_mine(taille: int , nb_mines: int)-> list:
 
 #print(init_plateau_mine(10, 3))
 
-#------------------Question_6----------
+
 def print_mine(mine_list)-> None:
     """Affiche le plateau de jeu de démineur avec les mines et les comptes de mines pour chaque case.
 
@@ -130,16 +122,14 @@ def print_mine(mine_list)-> None:
 #print_mine(init_plateau_mine(10, 4))
 #print_mine(init_plateau(10, 'X'))*
 
-#------------------ex_2----------------
-#-----------------Le_tableau_de_statut----------
-#-----------------Question_1----------
+
 from enum import Enum
 class Status(Enum):
     COVERED = 1
     UNCOVERED = 2
     MARK = 3
 
-#-----------------Question_2----------
+
 def init_statut(taille: int, statut: Status = Status.COVERED):
     """Crée le tableau de statut, avec le même statut dans toutes les cases.
     
@@ -180,7 +170,7 @@ def affichage_plateau_jeu(plateau_jeu: list, plateau_statut: list) -> None:
 
 #affichage_plateau_jeu(5)
 
-#------------------Question_3----------
+
     """
     Comment initialiser le tableau de statut pour voir tout le plateau ?
 
@@ -190,9 +180,6 @@ def affichage_plateau_jeu(plateau_jeu: list, plateau_statut: list) -> None:
 
     """
 
-#------------------ex_3----------------
-#------------------Les_coups----------
-#-----------------Question_1----------
 def is_mine(cordoonne: tuple, plateau_jeu: list)-> bool:
     """Vérifie si une case donnée sur le plateau de jeu est une mine.
 
@@ -209,7 +196,7 @@ def is_mine(cordoonne: tuple, plateau_jeu: list)-> bool:
     else:
         return False
 
-#------------------Question_2----------
+
 def change_status(cordonne: tuple, plateau_statut: list)-> None:
     """Change l'état d'une case donnée sur le plateau de jeu.
 
@@ -223,28 +210,29 @@ def change_status(cordonne: tuple, plateau_statut: list)-> None:
     elif plateau_statut[y][x] == Status.MARK:
         plateau_statut[y][x] = Status.COVERED
 
-#------------------Question_3----------
-def decouvrir_voisins(coordonnee: tuple, plateau_jeu: list, plateau_statut: list)-> bool:
+#----------------Exercice_3_du_TME7--------------------
+
+def decouvrir_voisins(plateau_jeu: list, plateau_statut: list, i, j)-> bool:
     """Découvre toutes les cases voisines d'une case donnée si le nombre de cases marquées est égal au nombre de mines voisines.
 
     Args:
-        cordonne (tuple): Les coordonnées de la case (x, y) dont on veut découvrir les voisins.
         plateau_jeu (list): Le plateau de jeu (liste de listes) contenant les mines et les comptes de mines.
         plateau_statut (list): Le tableau de statut (liste de listes) indiquant l'état des cases (COVERED, UNCOVERED ou MARK).
+        (i, j) : les coordoonées
     Returns:
         bool: True si aucune mine n'est découverte, False sinon.
     """
-    x, y = coordonnee
-    if plateau_statut[y][x] != Status.UNCOVERED:
+    if plateau_statut[i][j] != Status.COVERED:        
+            return True
+    plateau_statut[i][j] = Status.UNCOVERED
+    if plateau_jeu[i][j] == -1:
+            return False
+    if plateau_jeu[i][j] == 0:
+        for a, b in liste_voisins(len(plateau_jeu), i, j):
+            decouvrir_voisins(plateau_jeu, plateau_statut, a, b)
         return True
-    voisins = liste_voisins(coordonnee, len(plateau_jeu))
-    nb_marques = 0
-    for vx, vy in voisins:
-        if plateau_statut[vy][vx] == Status.MARK:
-            nb_marques += 1
-    if nb_marques != plateau_jeu[y][x]:
-        return True
-#------------------ex_4----------------
+
+
 def main():
     """Boucle principale du jeu."""
     taille = 9
@@ -282,51 +270,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-""" 
-
-import pygame
-
-pygame.init()
-SCREEN_WIDTH = 920 # window width
-SCREEN_HEIGHT = 920 # window height
-MARGIN = 10 # margin around the board
-BOARD = 900 # real size of the board
-
-LIGHT_GRAY = (224,224,224)
-BLACK = (0, 0, 0)
-WHITE = (255,255,255)
-
-# Set up the drawing window
-screen = pygame.display.set_mode([SCREEN_WIDTH, SCREEN_HEIGHT])
-
-
-import pygame
-
-# pygame setup
-pygame.init()
-screen = pygame.display.set_mode((1280, 720))
-clock = pygame.time.Clock()
-running = True
-
-while running:
-    # poll for events
-    # pygame.QUIT event means the user clicked X to close your window
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-
-    # fill the screen with a color to wipe away anything from last frame
-    screen.fill("purple")
-
-    # RENDER YOUR GAME HERE
-
-    # flip() the display to put your work on screen
-    pygame.display.flip()
-
-    clock.tick(60)  # limits FPS to 60
-
-pygame.quit()
-
-
- """

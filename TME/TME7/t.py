@@ -15,10 +15,3 @@ def fibonacci(n):
 
 print(fibonacci(4))
 
-
-
-
-
-import pygame
-
-
